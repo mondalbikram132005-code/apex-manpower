@@ -11,6 +11,7 @@
 ![Backend](https://img.shields.io/badge/backend-none_(local_mock_DB)-a6772c)
 ![Status](https://img.shields.io/badge/status-prototype-a6772c)
 ![Sample data](https://img.shields.io/badge/sample_data-2,000_people-a6772c)
+![License: MIT](https://img.shields.io/badge/license-MIT-1f5c41)
 
 [Features](#-features) ·
 [Screenshots](#-screenshots) ·
@@ -573,7 +574,7 @@ This is a prototype designed to demonstrate the workflow end to end. Before real
 
 Built with [React](https://react.dev), [TypeScript](https://www.typescriptlang.org), [Vite](https://vite.dev), [Tailwind CSS](https://tailwindcss.com), [React Router](https://reactrouter.com), [lucide-react](https://lucide.dev), [signature_pad](https://github.com/szimek/signature_pad) and the [IBM Plex](https://www.ibm.com/plex/) typefaces.
 
-No open-source licence has been chosen yet, so all rights are reserved by default. If you intend others to use or contribute to this code, add a `LICENSE` file (for example MIT or Apache-2.0) before publishing.
+Licensed under the **[MIT License](LICENSE)** — see the `LICENSE` file for details.
 
 <div align="center">
 
