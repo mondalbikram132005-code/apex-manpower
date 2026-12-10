@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   "Ledger" theme — editorial / institutional.
+   Warm paper + ink neutrals, deep pine as the brand, brass for seals.
+   Serif headings, hairline rules, tight corners, almost no shadow.
+
+   The app's markup uses Tailwind's `slate-*` and `blue-*` classes
+   everywhere, so the theme re-points those scales: slate = warm ink,
+   blue = pine. Every page picks up the palette without per-file edits.
+   ===================================================================== */
+
+@theme {
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Warm ink neutrals (replaces cool slate) */
+  --color-slate-50: #f7f5f0;
+  --color-slate-100: #efece4;
+  --color-slate-200: #e2ddd1;
+  --color-slate-300: #ccc5b5;
+  --color-slate-400: #9d9687;
+  --color-slate-500: #746e62;
+  --color-slate-600: #58534b;
+  --color-slate-700: #403c36;
+  --color-slate-800: #2b2925;
+  --color-slate-900: #1d1c19;
+  --color-slate-950: #131311;
+
+  /* Pine (replaces blue as the brand colour) */
+  --color-blue-50: #eef4f0;
+  --color-blue-100: #d8e7de;
+  --color-blue-200: #b3cfbe;
+  --color-blue-300: #9cc3ab;
+  --color-blue-400: #7aad8f;
+  --color-blue-500: #2f7352;
+  --color-blue-600: #1f5c41;
+  --color-blue-700: #194b36;
+  --color-blue-800: #153e2d;
+  --color-blue-900: #113024;
+  --color-blue-950: #0b2018;
+
+  /* Indigo/teal only appeared inside gradients — fold them into pine */
+  --color-indigo-500: #2f7352;
+  --color-indigo-600: #1f5c41;
+  --color-indigo-900: #113024;
+  --color-indigo-950: #0b2018;
+  --color-teal-700: #194b36;
+
+  /* Status colours, muted to sit with the paper palette */
+  --color-emerald-50: #eef5ef;
+  --color-emerald-100: #d6e9da;
+  --color-emerald-200: #b2d3b9;
+  --color-emerald-300: #8cbd97;
+  --color-emerald-400: #5e9e6d;
+  --color-emerald-500: #3f8550;
+  --color-emerald-600: #326e41;
+  --color-emerald-700: #295a35;
+  --color-emerald-800: #21482b;
+  --color-emerald-900: #1a3922;
+  --color-emerald-950: #0f2314;
+  --color-rose-50: #fbf2ef;
+  --color-rose-100: #f5ddd7;
+  --color-rose-200: #ebbcb2;
+  --color-rose-300: #dc9384;
+  --color-rose-400: #c96a59;
+  --color-rose-500: #b4493a;
+  --color-rose-600: #9c3b2e;
+  --color-rose-700: #803026;
+  --color-rose-800: #67281f;
+  --color-rose-900: #53201a;
+  --color-rose-950: #2e100c;
+
+  /* Brass: seals, stamps, small highlights */
+  --color-brass-50: #faf4e6;
+  --color-brass-100: #f1e4c2;
+  --color-brass-500: #a6772c;
+  --color-brass-600: #8a6224;
+  --color-brass-700: #6e4e1d;
+
+  /* Tighter, document-like corners */
+  --radius-md: 4px;
+  --radius-lg: 5px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+  --radius-3xl: 10px;
+
+  /* Quiet shadows: borders carry the structure, not glow */
+  --shadow-2xs: 0 1px 0 rgb(29 28 25 / 0.04);
+  --shadow-xs: 0 1px 1px rgb(29 28 25 / 0.05);
+  --shadow-sm: 0 1px 2px rgb(29 28 25 / 0.06);
+  --shadow-md: 0 2px 4px rgb(29 28 25 / 0.06);
+  --shadow-lg: 0 4px 10px -2px rgb(29 28 25 / 0.08);
+  --shadow-xl: 0 10px 24px -8px rgb(29 28 25 / 0.16);
+  --shadow-2xl: 0 18px 40px -12px rgb(29 28 25 / 0.28);
+}
+
+html { -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-slate-50);
+  color: var(--color-slate-900);
+}
+
+/* Page headings are set in the serif. Heavy weights look clumsy in a
+   serif, so cap them regardless of the font-extrabold utilities. */
+h1, h2 {
+  font-family: var(--font-serif);
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* Decorative glow blobs read as "generated"; the theme hides them. */
+.blur-3xl.rounded-full { display: none; }
+
+/* Coloured drop-shadows (shadow-blue-500/30 etc.) become neutral */
+[class*='shadow-blue-'] { --tw-shadow-color: rgb(29 28 25 / 0.12) !important; }
+
+/* Form fields: hairline focus, no glow ring */
+input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='range']):focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-blue-600) !important;
+  box-shadow: 0 0 0 1px var(--color-blue-600) !important;
+}
+
+::selection { background: var(--color-blue-200); color: var(--color-slate-900); }
+
+/* ---------- Editorial helpers ---------- */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brass-600);
+}
+
+/* Faint ruled paper for the specimen document */
+.paper-sheet {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 31px, rgb(29 28 25 / 0.045) 31px 32px),
+    #fffdf8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

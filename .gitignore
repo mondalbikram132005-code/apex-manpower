@@ -1,0 +1,20 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Test credentials PDF (contains passwords) - never commit
+credentials/
+
+# Vercel
+.vercel/
+
+# Local Claude / editor settings
+.claude/settings.local.json
+.vscode/
+.idea/
+Thumbs.db
